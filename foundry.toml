@@ -1,0 +1,16 @@
+[profile.default]
+solc = "0.8.30"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 10000
+
+src = "test"
+test = "test"
+out = "out"
+libs = ["lib/kleros-v2/contracts/lib", "lib", "node_modules"]
+
+[invariant]
+runs = 256
+depth = 500
+fail_on_revert = false

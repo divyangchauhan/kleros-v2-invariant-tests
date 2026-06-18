@@ -1,0 +1,29 @@
+# Echidna config for the Kleros V2 staking harness.
+
+testMode: "property"
+prefix: "echidna_"
+
+testLimit: 50000
+seqLen: 100
+shrinkLimit: 5000
+
+sender: ["0x00a329c0648769A73afAc7F9381E08FB43dBEA72"]
+deployer: "0x00a329c0648769A73afAc7F9381E08FB43dBEA72"
+
+corpusDir: "echidna-corpus/staking"
+workers: 4
+
+filterFunctions:
+  [
+    "action_setStake",
+    "action_setStakeChild",
+    "action_unstake",
+    "action_unstakeChild",
+    "action_createDispute",
+    "action_passPhase",
+    "action_draw",
+    "action_passPeriod",
+    "action_executeDelayedStakes",
+    "action_castVote",
+    "action_execute",
+  ]

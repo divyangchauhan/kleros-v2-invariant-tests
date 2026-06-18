@@ -1,0 +1,3 @@
+[submodule "lib/kleros-v2"]
+	path = lib/kleros-v2
+	url = https://github.com/kleros/kleros-v2.git

@@ -1,0 +1,37 @@
+name: Verification Smoke Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Build verification targets
+        run: forge build
+
+      - name: Run arithmetic property tests
+        run: forge test --match-path 'test/halmos/*.t.sol' -vv
+
+      - name: Run model fuzz tests
+        run: forge test --match-path 'test/foundry/fuzz/*.t.sol' -vv
